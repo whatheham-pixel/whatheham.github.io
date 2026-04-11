@@ -43,6 +43,22 @@
     }
   </style>
 </head>
+  <script>
+    // 1. 註冊 Service Worker (讓 Android 噴出安裝提示)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('sw.js').then(function(reg) {
+          console.log('欣依系統 SW 註冊成功');
+        }).catch(function(err) {
+          console.log('SW 註冊失敗', err);
+        });
+      });
+    }
+
+    // 2. 針對「非 App 模式」的 iOS 用戶顯示 SweetAlert 提醒
+    // 注意：因為這個門戶網頁目前沒引入 SweetAlert，如果需要提醒，iframe 內的 GAS 網頁已經有寫了。
+    // 這裡維持簡潔即可。
+  </script>
 <body>
   <div class="container">
     <iframe src="https://script.google.com/macros/s/AKfycbzKeXDvnZMItaNXLcwaLmUW3Ibm8yI84OzT7N5xTxzz_zZ1kKjHqoh2QJdkR4P_IJwO/exec"></iframe>
